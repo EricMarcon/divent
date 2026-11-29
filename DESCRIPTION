@@ -55,7 +55,6 @@ Suggests:
   ade4,
   knitr,
   pkgdown,
-  quarto,
   rmarkdown,
   SPECIES,
   testthat (>= 3.0.0)
@@ -73,5 +72,5 @@ Config/roxygen2/version: 8.1.1
 Config/testthat/edition: 3
 Config/testthat/parallel: true
 Config/Needs/coverage: covr
-Config/Needs/website: iNEXT, spatstat
+Config/Needs/website: quarto, iNEXT, spatstat
 Roxygen: list(markdown = TRUE)
