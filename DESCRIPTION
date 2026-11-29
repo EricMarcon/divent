@@ -64,8 +64,7 @@ LinkingTo:
   RcppParallel
 SystemRequirements: 
   GNU make,
-  pandoc,
-  Quarto command line tool (<https://github.com/quarto-dev/quarto-cli>).
+  pandoc
 RdMacros: Rdpack
 VignetteBuilder: quarto
 Encoding: UTF-8
