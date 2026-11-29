@@ -16,12 +16,12 @@ provide the observed sample.
 
 Diversity is accumulated as a function of sample size. HCDT (aka
 Tsallis) entropy (thus Hill numbers and phylodiversity) can be estimated
-at any sample size (Chao et al. 2014), by interpolation down from the
-actual sample size and by extrapolation up to infinite sample size,
-i.e. the asymptotic estimator. Alternatively, sample size may be
-replaced by sample coverage, by interpolation from arbitrary small
-sample coverages to that of the actual sample, and by extrapolation up
-to the asymptotic estimator whose sample coverage is 1.
+at any sample size ([Chao et al. 2014](#ref-Chao2014)), by interpolation
+down from the actual sample size and by extrapolation up to infinite
+sample size, i.e. the asymptotic estimator. Alternatively, sample size
+may be replaced by sample coverage, by interpolation from arbitrary
+small sample coverages to that of the actual sample, and by
+extrapolation up to the asymptotic estimator whose sample coverage is 1.
 
 ## Asymptotic estimation
 
@@ -40,17 +40,17 @@ paracou_6_abd[1, ] %>%
   prob_paracou6_1
 ```
 
-    ## # A tibble: 1 × 337
-    ##   site      weight Abarema_jupunba Abarema_mataybifolia Amaioua_guianensis
-    ##   <chr>      <dbl>           <dbl>                <dbl>              <dbl>
-    ## 1 subplot_1   1.56         0.00212              0.00212            0.00106
-    ## # ℹ 332 more variables: Amanoa_congesta <dbl>, Amanoa_guianensis <dbl>,
-    ## #   Ambelania_acida <dbl>, Amphirrhox_longifolia <dbl>, Andira_coriacea <dbl>,
-    ## #   Apeiba_glabra <dbl>, Aspidosperma_album <dbl>, Aspidosperma_cruentum <dbl>,
-    ## #   Aspidosperma_excelsum <dbl>, Bocoa_prouacensis <dbl>,
-    ## #   Brosimum_guianense <dbl>, Brosimum_rubescens <dbl>, Brosimum_utile <dbl>,
-    ## #   Carapa_surinamensis <dbl>, Caryocar_glabrum <dbl>, Casearia_decandra <dbl>,
-    ## #   Casearia_javitensis <dbl>, Catostemma_fragrans <dbl>, …
+    # A tibble: 1 × 337
+      site      weight Abarema_jupunba Abarema_mataybifolia Amaioua_guianensis
+      <chr>      <dbl>           <dbl>                <dbl>              <dbl>
+    1 subplot_1   1.56         0.00212              0.00212            0.00106
+    # ℹ 332 more variables: Amanoa_congesta <dbl>, Amanoa_guianensis <dbl>,
+    #   Ambelania_acida <dbl>, Amphirrhox_longifolia <dbl>, Andira_coriacea <dbl>,
+    #   Apeiba_glabra <dbl>, Aspidosperma_album <dbl>, Aspidosperma_cruentum <dbl>,
+    #   Aspidosperma_excelsum <dbl>, Bocoa_prouacensis <dbl>,
+    #   Brosimum_guianense <dbl>, Brosimum_rubescens <dbl>, Brosimum_utile <dbl>,
+    #   Carapa_surinamensis <dbl>, Caryocar_glabrum <dbl>, Casearia_decandra <dbl>,
+    #   Casearia_javitensis <dbl>, Catostemma_fragrans <dbl>, …
 
 ``` r
 
@@ -58,10 +58,10 @@ paracou_6_abd[1, ] %>%
 div_hill(prob_paracou6_1, q = 1)
 ```
 
-    ## # A tibble: 1 × 5
-    ##   site      weight estimator order diversity
-    ##   <chr>      <dbl> <chr>     <dbl>     <dbl>
-    ## 1 subplot_1   1.56 naive         1      77.0
+    # A tibble: 1 × 5
+      site      weight estimator order diversity
+      <chr>      <dbl> <chr>     <dbl>     <dbl>
+    1 subplot_1   1.56 naive         1      77.0
 
 Further estimation requires abundances, i.e. the number of individuals
 per species. Then, the default estimator is the asymptotic one.
@@ -72,10 +72,10 @@ per species. Then, the default estimator is the asymptotic one.
 div_hill(paracou_6_abd[1, ], q = 1)
 ```
 
-    ## # A tibble: 1 × 5
-    ##   site      weight estimator order diversity
-    ##   <chr>      <dbl> <chr>     <dbl>     <dbl>
-    ## 1 subplot_1   1.56 UnveilJ       1      96.3
+    # A tibble: 1 × 5
+      site      weight estimator order diversity
+      <chr>      <dbl> <chr>     <dbl>     <dbl>
+    1 subplot_1   1.56 UnveilJ       1      96.3
 
 Several asymptotic estimators are available in the literature and
 implemented in *divent*. For consistency, *divent* uses the jackknife
@@ -99,10 +99,10 @@ of poorly-sampled communities. They also are more computer-intensive.
 div_richness(paracou_6_abd[1, ])
 ```
 
-    ## # A tibble: 1 × 5
-    ##   site      weight estimator   order diversity
-    ##   <chr>      <dbl> <chr>       <dbl>     <dbl>
-    ## 1 subplot_1   1.56 Jackknife 3     0       355
+    # A tibble: 1 × 5
+      site      weight estimator   order diversity
+      <chr>      <dbl> <chr>       <dbl>     <dbl>
+    1 subplot_1   1.56 Jackknife 3     0       355
 
 ``` r
 
@@ -110,10 +110,10 @@ div_richness(paracou_6_abd[1, ])
 div_richness(paracou_6_abd[1, ], estimator = "Chao1")
 ```
 
-    ## # A tibble: 1 × 5
-    ##   site      weight estimator order diversity
-    ##   <chr>      <dbl> <chr>     <dbl>     <dbl>
-    ## 1 subplot_1   1.56 Chao1         0      290.
+    # A tibble: 1 × 5
+      site      weight estimator order diversity
+      <chr>      <dbl> <chr>     <dbl>     <dbl>
+    1 subplot_1   1.56 Chao1         0      290.
 
 ``` r
 
@@ -121,10 +121,10 @@ div_richness(paracou_6_abd[1, ], estimator = "Chao1")
 div_hill(paracou_6_abd[1, ], q = 1, estimator = "ChaoJost")
 ```
 
-    ## # A tibble: 1 × 5
-    ##   site      weight estimator order diversity
-    ##   <chr>      <dbl> <chr>     <dbl>     <dbl>
-    ## 1 subplot_1   1.56 ChaoJost      1      91.3
+    # A tibble: 1 × 5
+      site      weight estimator order diversity
+      <chr>      <dbl> <chr>     <dbl>     <dbl>
+    1 subplot_1   1.56 ChaoJost      1      91.3
 
 ## Choosing the estimation level
 
@@ -138,10 +138,10 @@ coverage can be chosen to limit the uncertainty of estimation.
 coverage(paracou_6_abd[1, ])
 ```
 
-    ## # A tibble: 1 × 4
-    ##   site      weight estimator  coverage
-    ##   <chr>      <dbl> <chr>         <dbl>
-    ## 1 subplot_1   1.56 ZhangHuang    0.911
+    # A tibble: 1 × 4
+      site      weight estimator  coverage
+      <chr>      <dbl> <chr>         <dbl>
+    1 subplot_1   1.56 ZhangHuang    0.911
 
 The estimation level may be a sample size or a sample coverage that is
 converted internally into a sample size.
@@ -153,10 +153,10 @@ paracou6_1_size <- abd_sum(paracou_6_abd[1, ], as_numeric = TRUE)
 div_hill(paracou_6_abd[1, ], q = 1, level = round(paracou6_1_size / 2))
 ```
 
-    ## # A tibble: 1 × 6
-    ##   site      weight estimator     order level diversity
-    ##   <chr>      <dbl> <chr>         <dbl> <dbl>     <dbl>
-    ## 1 subplot_1   1.56 Interpolation     1   471      67.6
+    # A tibble: 1 × 6
+      site      weight estimator     order level diversity
+      <chr>      <dbl> <chr>         <dbl> <dbl>     <dbl>
+    1 subplot_1   1.56 Interpolation     1   471      67.6
 
 ``` r
 
@@ -164,10 +164,10 @@ div_hill(paracou_6_abd[1, ], q = 1, level = round(paracou6_1_size / 2))
 coverage_to_size(paracou_6_abd[1, ], sample_coverage = 0.9)
 ```
 
-    ## # A tibble: 1 × 4
-    ##   site      weight sample_coverage  size
-    ##   <chr>      <dbl>           <dbl> <dbl>
-    ## 1 subplot_1   1.56             0.9   819
+    # A tibble: 1 × 4
+      site      weight sample_coverage  size
+      <chr>      <dbl>           <dbl> <dbl>
+    1 subplot_1   1.56             0.9   819
 
 ``` r
 
@@ -175,10 +175,10 @@ coverage_to_size(paracou_6_abd[1, ], sample_coverage = 0.9)
 div_hill(paracou_6_abd[1, ], q = 1, level = 0.9)
 ```
 
-    ## # A tibble: 1 × 6
-    ##   site      weight estimator     order level diversity
-    ##   <chr>      <dbl> <chr>         <dbl> <dbl>     <dbl>
-    ## 1 subplot_1   1.56 Interpolation     1   819      75.4
+    # A tibble: 1 × 6
+      site      weight estimator     order level diversity
+      <chr>      <dbl> <chr>         <dbl> <dbl>     <dbl>
+    1 subplot_1   1.56 Interpolation     1   819      75.4
 
 If the sample size is smaller than the actual sample, entropy is
 interpolated.
@@ -251,10 +251,10 @@ poor.
 div_hill(paracou_6_abd[1, ], q = 1, level = 0.9999)
 ```
 
-    ## # A tibble: 1 × 6
-    ##   site      weight estimator order level diversity
-    ##   <chr>      <dbl> <chr>     <dbl> <dbl>     <dbl>
-    ## 1 subplot_1   1.56 Chao2015      1  8615      94.0
+    # A tibble: 1 × 6
+      site      weight estimator order level diversity
+      <chr>      <dbl> <chr>     <dbl> <dbl>     <dbl>
+    1 subplot_1   1.56 Chao2015      1  8615      94.0
 
 ``` r
 
@@ -262,10 +262,10 @@ div_hill(paracou_6_abd[1, ], q = 1, level = 0.9999)
 div_hill(paracou_6_abd[1, ], q = 1)
 ```
 
-    ## # A tibble: 1 × 5
-    ##   site      weight estimator order diversity
-    ##   <chr>      <dbl> <chr>     <dbl>     <dbl>
-    ## 1 subplot_1   1.56 UnveilJ       1      96.3
+    # A tibble: 1 × 5
+      site      weight estimator order diversity
+      <chr>      <dbl> <chr>     <dbl>     <dbl>
+    1 subplot_1   1.56 UnveilJ       1      96.3
 
 ``` r
 
@@ -273,10 +273,10 @@ div_hill(paracou_6_abd[1, ], q = 1)
 div_hill(paracou_6_abd[1, ], q = 1, estimator = "ChaoJost")
 ```
 
-    ## # A tibble: 1 × 5
-    ##   site      weight estimator order diversity
-    ##   <chr>      <dbl> <chr>     <dbl>     <dbl>
-    ## 1 subplot_1   1.56 ChaoJost      1      91.3
+    # A tibble: 1 × 5
+      site      weight estimator order diversity
+      <chr>      <dbl> <chr>     <dbl>     <dbl>
+    1 subplot_1   1.56 ChaoJost      1      91.3
 
 ## Diversity profiles at a sampling level
 
@@ -297,17 +297,17 @@ continuous at the observed sample size.
 
 ## Differences with the iNEXT package
 
-*iNEXT* (Hsieh et al. 2016) is designed primarily to interpolate or
-extrapolate diversity of integer orders. Extrapolation of diversity of
-order 0 relies on the Chao1 estimator of richness and that of order 1
-uses the Chao-Jost estimator. In *divent*, extrapolation relies on the
-estimation of the asymptotic distribution of the community with
-asymptotic richness such that the entropy of the asymptotic distribution
-rarefied to the observed sample size equals the observed entropy of the
-data. This approach allows consistent estimation of extrapolated
-diversity at integer and non-integer orders, thus allowing consistent
-diversity profiles without discontinuities at \\q = 0\\ and \\q = 1\\.
-The results of *iNEXT* can be obtained by forcing argument
+*iNEXT* ([Hsieh et al. 2016](#ref-Hsieh2014)) is designed primarily to
+interpolate or extrapolate diversity of integer orders. Extrapolation of
+diversity of order 0 relies on the Chao1 estimator of richness and that
+of order 1 uses the Chao-Jost estimator. In *divent*, extrapolation
+relies on the estimation of the asymptotic distribution of the community
+with asymptotic richness such that the entropy of the asymptotic
+distribution rarefied to the observed sample size equals the observed
+entropy of the data. This approach allows consistent estimation of
+extrapolated diversity at integer and non-integer orders, thus allowing
+consistent diversity profiles without discontinuities at \\q = 0\\ and
+\\q = 1\\. The results of *iNEXT* can be obtained by forcing argument
 `estimator = "ChaoJost"`.
 
 ``` r
@@ -318,10 +318,10 @@ data(spider)
 estimateD(spider$Girdled, level = 300)
 ```
 
-    ##   Assemblage   m        Method Order.q        SC        qD    qD.LCL    qD.UCL
-    ## 1       data 300 Extrapolation       0 0.9579518 33.317733 24.478186 42.157280
-    ## 2       data 300 Extrapolation       1 0.9579518 12.869603 10.262654 15.476551
-    ## 3       data 300 Extrapolation       2 0.9579518  7.983882  6.498796  9.468968
+      Assemblage   m        Method Order.q        SC        qD    qD.LCL    qD.UCL
+    1       data 300 Extrapolation       0 0.9579518 33.317733 24.478186 42.157280
+    2       data 300 Extrapolation       1 0.9579518 12.869603 10.262654 15.476551
+    3       data 300 Extrapolation       2 0.9579518  7.983882  6.498796  9.468968
 
 ``` r
 
@@ -329,20 +329,20 @@ estimateD(spider$Girdled, level = 300)
 div_hill(spider$Girdled, q = 0, level = 300, estimator = "ChaoJost")
 ```
 
-    ## # A tibble: 1 × 4
-    ##   estimator order level diversity
-    ##   <chr>     <dbl> <dbl>     <dbl>
-    ## 1 jackknife     0   300      33.5
+    # A tibble: 1 × 4
+      estimator order level diversity
+      <chr>     <dbl> <dbl>     <dbl>
+    1 jackknife     0   300      33.5
 
 ``` r
 
 div_hill(spider$Girdled, q = 1, level = 300, estimator = "ChaoJost")
 ```
 
-    ## # A tibble: 1 × 4
-    ##   estimator order level diversity
-    ##   <chr>     <dbl> <dbl>     <dbl>
-    ## 1 Chao2015      1   300      13.1
+    # A tibble: 1 × 4
+      estimator order level diversity
+      <chr>     <dbl> <dbl>     <dbl>
+    1 Chao2015      1   300      13.1
 
 ``` r
 
@@ -350,10 +350,10 @@ div_hill(spider$Girdled, q = 1, level = 300, estimator = "ChaoJost")
 div_hill(spider$Girdled, q = 2, level = 300)
 ```
 
-    ## # A tibble: 1 × 4
-    ##   estimator order level diversity
-    ##   <chr>     <dbl> <dbl>     <dbl>
-    ## 1 Chao2014      2   300      7.98
+    # A tibble: 1 × 4
+      estimator order level diversity
+      <chr>     <dbl> <dbl>     <dbl>
+    1 Chao2014      2   300      7.98
 
 ``` r
 
@@ -361,20 +361,20 @@ div_hill(spider$Girdled, q = 2, level = 300)
 div_hill(spider$Girdled, q = 0, level = 300)
 ```
 
-    ## # A tibble: 1 × 4
-    ##   estimator order level diversity
-    ##   <chr>     <dbl> <dbl>     <dbl>
-    ## 1 jackknife     0   300      33.5
+    # A tibble: 1 × 4
+      estimator order level diversity
+      <chr>     <dbl> <dbl>     <dbl>
+    1 jackknife     0   300      33.5
 
 ``` r
 
 div_hill(spider$Girdled, q = 1, level = 300)
 ```
 
-    ## # A tibble: 1 × 4
-    ##   estimator order level diversity
-    ##   <chr>     <dbl> <dbl>     <dbl>
-    ## 1 Chao2015      1   300      13.1
+    # A tibble: 1 × 4
+      estimator order level diversity
+      <chr>     <dbl> <dbl>     <dbl>
+    1 Chao2015      1   300      13.1
 
 Small differences are due to different estimators of sample coverage:
 *divent* uses the more accurate `ZhangHuang` estimator by default.

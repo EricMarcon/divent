@@ -18,15 +18,18 @@ Arguments are :
 Distributions may be “lnorm” (log-normal), “lseries” (log-series),
 “geom” (geometric) or “bstick” (broken stick):
 
-- log-normal (“lnorm”) distributions (Preston 1948) require argument
-  `sd_lnorm` to set the standard deviation of the log-abundances. The
-  expectation of the distribution is computed from the other arguments.
-- log-series (“lseries”) distributions (Fisher et al. 1943) rely on the
-  `fisher_alpha` argument. They ignore `species_number` because the
-  number of species is given by `fisher_alpha` and `size`.
-- geometric (“geom”) distributions (Motomura 1932) have argument
-  `prob_geom`. This distribution is not stochastic.
-- MacArthur’s broken stick (“bstick,” MacArthur 1957) has no argument.
+- log-normal (“lnorm”) distributions ([Preston 1948](#ref-Preston1948))
+  require argument `sd_lnorm` to set the standard deviation of the
+  log-abundances. The expectation of the distribution is computed from
+  the other arguments.
+- log-series (“lseries”) distributions ([Fisher et al.
+  1943](#ref-Fisher1943)) rely on the `fisher_alpha` argument. They
+  ignore `species_number` because the number of species is given by
+  `fisher_alpha` and `size`.
+- geometric (“geom”) distributions ([Motomura 1932](#ref-Motomura1932))
+  have argument `prob_geom`. This distribution is not stochastic.
+- MacArthur’s broken stick (“bstick,” [MacArthur
+  1957](#ref-MacArthur1957)) has no argument.
 
 The probability distribution is first drawn, once. Abundances are then
 drawn in `n` multinomial distributions, with respect to the
@@ -60,17 +63,18 @@ Arguments are :
 - `prob` or `abd`: a numeric vector containing probabilities or
   abundances. One of them must be given, the other one must be `NULL`.
 - `bootstrap`: defines the technique used:
-  - “Marcon2012”: following Marcon et al. (2012), abundances are just
-    normalized to obtain probabilities. If `prob` is given rather than
-    `abd`, these probabilities are used.
+  - “Marcon2012”: following Marcon et al. ([2012](#ref-Marcon2012a)),
+    abundances are just normalized to obtain probabilities. If `prob` is
+    given rather than `abd`, these probabilities are used.
   - “Chao2013” or “Chao2015” (by default): based on the observed
     abundances (`abd` must be given), the actual probability
-    distribution is estimated following Chao et al. (2013) or Chao and
-    Jost (2015). Observed frequencies (normalized abundances) are not
-    directly used as estimators of the probabilities: abundant species
-    are correctly estimated but rare species are either overestimated or
-    unobserved. A model based on sample coverage is used to correct this
-    issue. The estimator of sample coverage is chosen by the argument
+    distribution is estimated following Chao et al.
+    ([2013](#ref-Chao2013)) or Chao and Jost ([2015](#ref-Chao2015)).
+    Observed frequencies (normalized abundances) are not directly used
+    as estimators of the probabilities: abundant species are correctly
+    estimated but rare species are either overestimated or unobserved. A
+    model based on sample coverage is used to correct this issue. The
+    estimator of sample coverage is chosen by the argument
     `coverage_estimator`: the sum of observed probabilities equals the
     sample coverage. The number of unobserved species is estimated and
     their distribution (their probabilities sum to the coverage deficit)
@@ -209,7 +213,7 @@ G <- (spatstat.geom::marks(the_species)$PointWeight)^2 * pi / 4E4
 sum(G)
 ```
 
-    ## [1] 41.90301
+    [1] 41.90301
 
 ``` r
 

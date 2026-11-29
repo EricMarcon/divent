@@ -143,16 +143,19 @@ rmarkdown::render("README.Rmd")
 If you want to contribute by editing an existing vignette, just edit the
 corresponding `Rmd` file stored in the `vignettes/` folder.
 
-If you want to contribute by adding a new vignette, create a new `Rmd`
+If you want to contribute by adding a new vignette, create a new `qmd`
 file in the `vignettes/` folder and add the following header:
 
 ``` yaml
 ---
 title: "Vignette Title"
-output: rmarkdown::html_vignette
+format: 
+  html:
+    toc: true
+    html-math-method: mathjax
 vignette: >
   %\VignetteIndexEntry{Vignette Title}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 ```

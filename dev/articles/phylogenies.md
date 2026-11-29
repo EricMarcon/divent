@@ -34,10 +34,10 @@ row.names(species_dist) <- colnames(species_dist) <- c("A", "B", "C")
 species_dist
 ```
 
-    ##   A B C
-    ## A 0 1 2
-    ## B 1 0 2
-    ## C 2 2 0
+      A B C
+    A 0 1 2
+    B 1 0 2
+    C 2 2 0
 
 ### hclust
 
@@ -67,7 +67,7 @@ Node heights are stored in `$height`.
 tree.hclust$height
 ```
 
-    ## [1] 1 2
+    [1] 1 2
 
 ### phylo
 
@@ -91,7 +91,7 @@ in [`?as.phylo.hclust`](https://rdrr.io/pkg/ape/man/as.phylo.html).
 tree.phylo$edge.length
 ```
 
-    ## [1] 1.0 0.5 0.5 0.5
+    [1] 1.0 0.5 0.5 0.5
 
 That does not suit our needs. In *divent*, edge lengths are multiplied
 by 2 after conversion, so that `phylo` objects can be identical to other
@@ -131,17 +131,17 @@ the distance between species \\s\\ ant \\t\\.
 tree.phylog$droot
 ```
 
-    ##    C    A    B Int1 Root 
-    ##    2    2    2    1    0
+       C    A    B Int1 Root
+       2    2    2    1    0 
 
 ``` r
 
 tree.phylog$Wdist^2/2
 ```
 
-    ##   C A
-    ## A 2  
-    ## B 2 1
+      C A
+    A 2
+    B 2 1
 
 `phylog` trees are supported by *divent* but are converted to `hclust`:
 
@@ -164,7 +164,7 @@ previous types.
 library("divent")
 ```
 
-    ## Loading required package: Rcpp
+    Loading required package: Rcpp
 
 ``` r
 
@@ -184,41 +184,41 @@ A `phylo_divent` tree is a list.
 tree.phylo_divent
 ```
 
-    ## $phylo
-    ## 
-    ## Phylogenetic tree with 3 tips and 2 internal nodes.
-    ## 
-    ## Tip labels:
-    ##   A, B, C
-    ## 
-    ## Rooted; includes branch length(s).
-    ## 
-    ## $hclust
-    ## 
-    ## Call:
-    ## ape::as.hclust.phylo(x = tree)
-    ## 
-    ## Cluster method   : unknown 
-    ## Number of objects: 3 
-    ## 
-    ## 
-    ## $height
-    ## [1] 2
-    ## 
-    ## $cuts
-    ## [1] 1 2
-    ## 
-    ## $intervals
-    ## [1] 1 1
-    ## 
-    ## $phylo_groups
-    ##   0 1
-    ## A 1 1
-    ## B 2 1
-    ## C 3 2
-    ## 
-    ## attr(,"class")
-    ## [1] "phylo_divent"
+    $phylo
+
+    Phylogenetic tree with 3 tips and 2 internal nodes.
+
+    Tip labels:
+      A, B, C
+
+    Rooted; includes branch length(s).
+
+    $hclust
+
+    Call:
+    ape::as.hclust.phylo(x = tree)
+
+    Cluster method   : unknown
+    Number of objects: 3
+
+
+    $height
+    [1] 2
+
+    $cuts
+    [1] 1 2
+
+    $intervals
+    [1] 1 1
+
+    $phylo_groups
+      0 1
+    A 1 1
+    B 2 1
+    C 3 2
+
+    attr(,"class")
+    [1] "phylo_divent"
 
 It contains:
 

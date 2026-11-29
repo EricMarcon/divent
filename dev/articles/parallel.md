@@ -1,7 +1,7 @@
 # Parallel computing
 
 Computer-intensive tasks can be run in parallel thanks to the **future**
-and **doFuture** (Bengtsson 2021) packages.
+and **doFuture** ([**Bengtsson2021?**](#ref-Bengtsson2021)) packages.
 
 The following functions are concerned:
 
@@ -38,8 +38,8 @@ system.time(
 )
 ```
 
-    ##    user  system elapsed 
-    ##  10.282   0.014  10.298
+       user  system elapsed
+     10.083   5.055   8.253 
 
 ``` r
 
@@ -70,8 +70,8 @@ system.time(
 )
 ```
 
-    ##    user  system elapsed 
-    ##   0.561   0.024   6.006
+       user  system elapsed
+     10.541   5.154   8.295 
 
 The default strategy is `sequential`. It should be restored.
 
@@ -92,7 +92,3 @@ Setting up the parallel code and gathering the results takes time so the
 performance of sequential simulations may be better if they are fast.
 
 ## References
-
-Bengtsson, Henrik. 2021. “A Unifying Framework for Parallel and
-Distributed Processing in R Using Futures.” *The R Journal* 13 (2): 208.
-<https://doi.org/10.32614/RJ-2021-048>.
