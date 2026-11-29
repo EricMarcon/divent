@@ -135,7 +135,7 @@ accum_sp_tsallis <- function(
     ent_nbhood_q_n <- futurize::futurize(
       foreach::foreach(
         k = seq_along(neighbors),
-        .options.future = list(seed = TRUE)
+        .combine = rbind
       ) %do%
         {
           # Neighbor communities: 1 community per colum  n
@@ -248,7 +248,7 @@ accum_sp_tsallis <- function(
     ent_nbhood_q_r <- futurize::futurize(
       foreach::foreach(
         d = 2:length(r),
-        .options.future = list(seed = TRUE)
+        .combine = rbind
       ) %do%
         {
           # Neighbor communities of each point at distance r:
