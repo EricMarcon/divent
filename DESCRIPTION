@@ -55,6 +55,7 @@ Suggests:
   ade4,
   knitr,
   pkgdown,
+  quarto,
   rmarkdown,
   SPECIES,
   testthat (>= 3.0.0)
