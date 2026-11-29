@@ -1,11 +1,14 @@
 ---
 title: "Introduction to divent"
-subtitle: "Measures of Diversity Based on Entropy"
+description: "Measures of Diversity Based on Entropy"
 bibliography: '`r system.file("REFERENCES.bib", package="divent")`'
-output: rmarkdown::html_vignette
+format: 
+  html:
+    toc: true
+    html-math-method: mathjax
 vignette: >
   %\VignetteIndexEntry{Introduction to divent}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 

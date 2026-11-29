@@ -1,13 +1,13 @@
 ---
 title: "Parallel computing"
-output: 
-  rmarkdown::html_document:
-    toc: yes
-    toc_float: yes
+format: 
+  html:
+    toc: true
+    html-math-method: mathjax
 bibliography: '`r system.file("REFERENCES.bib", package="divent")`'
 vignette: >
   %\VignetteIndexEntry{Parallel computing}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 

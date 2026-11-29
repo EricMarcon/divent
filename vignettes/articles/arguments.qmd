@@ -1,12 +1,12 @@
 ---
 title: "Common Arguments of divent Functions"
-output:
-  rmarkdown::html_document:
-    toc: yes
-    toc_float: yes
+format: 
+  html:
+    toc: true
+    html-math-method: mathjax
 vignette: >
   %\VignetteIndexEntry{Common Arguments of divent Functions}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 
