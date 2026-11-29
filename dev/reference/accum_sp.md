@@ -246,5 +246,6 @@ X <- rspcommunity(1, size = 50, species_number = 10)
 accum <- accum_sp_hill(X, orders = 0, r = c(0, 0.2), individual = TRUE)
 # Plot the local richness at distance = 0.2
 plot_map(accum, q = 0, neighborhood = 0.2)
+#> Warning: all z values are equal
 
 ```

@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">divent</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.9-9.9005</small>
+    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="In-development version">0.9-9.9007</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -112,7 +112,7 @@ computing time is measured.</p>
 <span>  <span class="va">the_profile</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/profile_hill.html">profile_hill</a></span><span class="op">(</span><span class="va">paracou_6_abd</span><span class="op">[</span><span class="fl">1</span>,<span class="op">]</span>, n_simulations <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##    user  system elapsed </span></span>
-<span><span class="co">##  11.528   0.017  11.545</span></span></code></pre>
+<span><span class="co">##  10.282   0.014  10.298</span></span></code></pre>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">the_profile</span><span class="op">)</span></span></code></pre></div>
 <p><img src="parallel_files/figure-html/unnamed-chunk-2-1.png" class="r-plt" alt="" width="700"></p>
@@ -133,7 +133,7 @@ is the number of logical CPUs.</p>
 <span>  <span class="va">the_profile</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/profile_hill.html">profile_hill</a></span><span class="op">(</span><span class="va">paracou_6_abd</span><span class="op">[</span><span class="fl">1</span>,<span class="op">]</span>, n_simulations <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##    user  system elapsed </span></span>
-<span><span class="co">##   0.675   0.008   7.281</span></span></code></pre>
+<span><span class="co">##   0.561   0.024   6.006</span></span></code></pre>
 <p>The default strategy is <code>sequential</code>. It should be
 restored.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">

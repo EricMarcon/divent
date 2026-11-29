@@ -39,7 +39,7 @@ system.time(
 ```
 
     ##    user  system elapsed 
-    ##  11.528   0.017  11.545
+    ##  10.282   0.014  10.298
 
 ``` r
 
@@ -71,7 +71,7 @@ system.time(
 ```
 
     ##    user  system elapsed 
-    ##   0.675   0.008   7.281
+    ##   0.561   0.024   6.006
 
 The default strategy is `sequential`. It should be restored.
 

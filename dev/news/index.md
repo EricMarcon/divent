@@ -1,6 +1,6 @@
 # Changelog
 
-## divent 0.9-9.9005
+## divent 0.9-9.9007
 
 Preparing v. 1.0.
 
@@ -12,11 +12,7 @@ Preparing v. 1.0.
 
 ### Improvements
 
-- parallel tasks rely on package `futurize` in
-  [`profile_hill()`](https://ericmarcon.github.io/divent/dev/reference/profile_hill.md)
-  and
-  [`profile_similarity()`](https://ericmarcon.github.io/divent/dev/reference/profile_similarity.md).
-  `accum_sp_xxx()` still rely on `doFuture`.
+- parallel tasks rely on package `futurize`.
 
 ## divent 0.6-0
 
