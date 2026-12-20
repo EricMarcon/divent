@@ -7,7 +7,7 @@
 rlseries(n, size, fisher_alpha, show_progress = TRUE, check_arguments = TRUE)
 }
 \arguments{
-\item{n}{the number of observations.}
+\item{n}{The number of observations.}
 
 \item{size}{The size of the distribution.}
 
