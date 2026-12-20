@@ -82,6 +82,9 @@ accum_ent_phylo.numeric <- function(
   coverage_estimator <- match.arg(coverage_estimator)
   if (check_arguments) {
     check_divent_args()
+    if (anyNA(x)) {
+      cli::cli_abort("NAs are not allowed in probabilities or abundances.")
+    }
     if (any(x < 0)) {
       cli::cli_abort("Species probabilities or abundances must be positive.")
     }
@@ -157,6 +160,9 @@ accum_ent_phylo.abundances <- function(
   coverage_estimator <- match.arg(coverage_estimator)
   if (check_arguments) {
     check_divent_args()
+    if (anyNA(x)) {
+      cli::cli_abort("NAs are not allowed in probabilities or abundances.")
+    }
     if (any(x < 0)) {
       cli::cli_abort("Species probabilities or abundances must be positive.")
     }
@@ -426,6 +432,9 @@ accum_div_phylo.numeric <- function(
   coverage_estimator <- match.arg(coverage_estimator)
   if (check_arguments) {
     check_divent_args()
+    if (anyNA(x)) {
+      cli::cli_abort("NAs are not allowed in probabilities or abundances.")
+    }
     if (any(x < 0)) {
       cli::cli_abort("Species probabilities or abundances must be positive.")
     }
@@ -501,6 +510,9 @@ accum_div_phylo.abundances <- function(
   coverage_estimator <- match.arg(coverage_estimator)
   if (check_arguments) {
     check_divent_args()
+    if (anyNA(x)) {
+      cli::cli_abort("NAs are not allowed in probabilities or abundances.")
+    }
     if (any(x < 0)) {
       cli::cli_abort("Species abundances must be positive.")
     }

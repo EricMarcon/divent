@@ -77,6 +77,9 @@ accum_tsallis.numeric <- function(
   coverage_estimator <- match.arg(coverage_estimator)
   if (check_arguments) {
     check_divent_args()
+    if (anyNA(x)) {
+      cli::cli_abort("NAs are not allowed in probabilities or abundances.")
+    }
     if (any(x < 0)) {
       cli::cli_abort("Species probabilities or abundances must be positive.")
     }
@@ -362,6 +365,9 @@ accum_tsallis.abundances <- function(
   coverage_estimator <- match.arg(coverage_estimator)
   if (check_arguments) {
     check_divent_args()
+    if (anyNA(x)) {
+      cli::cli_abort("NAs are not allowed in probabilities or abundances.")
+    }
     if (any(x < 0)) {
       cli::cli_abort("Species probabilities or abundances must be positive.")
     }
@@ -451,6 +457,9 @@ accum_hill.numeric <- function(
   coverage_estimator <- match.arg(coverage_estimator)
   if (check_arguments) {
     check_divent_args()
+    if (anyNA(x)) {
+      cli::cli_abort("NAs are not allowed in probabilities or abundances.")
+    }
     if (any(x < 0)) {
       cli::cli_abort("Species probabilities or abundances must be positive.")
     }
@@ -517,6 +526,9 @@ accum_hill.abundances <- function(
   coverage_estimator <- match.arg(coverage_estimator)
   if (check_arguments) {
     check_divent_args()
+    if (anyNA(x)) {
+      cli::cli_abort("NAs are not allowed in probabilities or abundances.")
+    }
     if (any(x < 0)) {
       cli::cli_abort("Species probabilities or abundances must be positive.")
     }

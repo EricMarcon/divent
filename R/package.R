@@ -415,6 +415,13 @@ check_divent_args <- function(
           parent_function
         )
       }
+      if (anyNA(abd)) {
+        error_message(
+          "NAs are not allowed in abundances.",
+          abd,
+          parent_function
+        )
+      }
       if (any(abd < 0)) {
         error_message(
           "abundances must not be negative.",
@@ -728,6 +735,13 @@ check_divent_args <- function(
       if (!is.numeric(prob) || !is.vector(prob)) {
         error_message(
           "prob must be a numeric vector",
+          prob,
+          parent_function
+        )
+      }
+      if (anyNA(prob)) {
+        error_message(
+          "NAs are not allowed in probabilities.",
           prob,
           parent_function
         )
@@ -1074,6 +1088,13 @@ check_divent_args <- function(
           parent_function
         )
       }
+      if (anyNA(weights)) {
+        error_message(
+          "NAs are not allowed in weights",
+          weights,
+          parent_function
+        )
+      }
       if (any(weights < 0)) {
         error_message(
           "weights must be positive",
@@ -1089,6 +1110,13 @@ check_divent_args <- function(
     if (!is.numeric(w_max) || length(w_max) != 1) {
       error_message(
         "w_max must be a number.",
+        w_max,
+        parent_function
+      )
+    }
+    if (anyNA(w_max)) {
+      error_message(
+        "w_min can't be NA.",
         w_max,
         parent_function
       )
@@ -1129,6 +1157,13 @@ check_divent_args <- function(
         parent_function
       )
     }
+    if (anyNA(w_min)) {
+      error_message(
+        "w_min can't be NA.",
+        w_min,
+        parent_function
+      )
+    }
     if (any(w_min <= 0)) {
       error_message(
         "w_min must be positive.",
@@ -1143,6 +1178,13 @@ check_divent_args <- function(
     if (!is.numeric(weibull_scale) || length(weibull_scale) != 1) {
       error_message(
         "weibull_scale must be a number.",
+        weibull_scale,
+        parent_function
+      )
+    }
+    if (anyNA(weibull_scale)) {
+      error_message(
+        "weibull_scale can't be NA.",
         weibull_scale,
         parent_function
       )

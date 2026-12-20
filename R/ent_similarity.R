@@ -78,6 +78,9 @@ ent_similarity.numeric <- function(
   coverage_estimator <- match.arg(coverage_estimator)
   if (check_arguments) {
     check_divent_args()
+    if (anyNA(x)) {
+      cli::cli_abort("NAs are not allowed in probabilities or abundances.")
+    }
     if (any(x < 0)) {
       cli::cli_abort("Species probabilities or abundances must be positive.")
     }
@@ -399,6 +402,9 @@ ent_similarity.species_distribution <- function(
   coverage_estimator <- match.arg(coverage_estimator)
   if (check_arguments) {
     check_divent_args()
+    if (anyNA(x)) {
+      cli::cli_abort("NAs are not allowed in probabilities or abundances.")
+    }
     if (any(x < 0)) {
       cli::cli_abort("Species probabilities or abundances must be positive.")
     }

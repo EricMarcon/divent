@@ -57,6 +57,9 @@ div_gen_simpson.numeric <- function(
   estimator <- match.arg(estimator)
   if (check_arguments) {
     check_divent_args()
+    if (anyNA(x)) {
+      cli::cli_abort("NAs are not allowed in probabilities or abundances.")
+    }
     if (any(x < 0)) {
       cli::cli_abort("Species probabilities or abundances must be positive.")
     }
@@ -100,6 +103,9 @@ div_gen_simpson.species_distribution <- function(
   estimator <- match.arg(estimator)
   if (check_arguments) {
     check_divent_args()
+    if (anyNA(x)) {
+      cli::cli_abort("NAs are not allowed in probabilities or abundances.")
+    }
     if (any(x < 0)) {
       cli::cli_abort("Species probabilities or abundances must be positive.")
     }

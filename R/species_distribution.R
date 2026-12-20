@@ -83,6 +83,9 @@ species_distribution <- function(
     if (length(dim(x)) > 2) {
       cli::cli_abort("{.code x} may be a vector or a matrix")
     }
+    if (anyNA(x)) {
+      cli::cli_abort("NAs are not allowed in probabilities or abundances.")
+    }
     if (any(x < 0)) {
       cli::cli_abort("Species probabilities or abundances must be positive.")
     }
@@ -244,6 +247,9 @@ as_species_distribution.data.frame <- function(
     check_divent_args()
   }
   # Check the data
+  if (anyNA(x)) {
+    cli::cli_abort("NAs are not allowed in the dataframe.")
+  }
   if (any(x < 0)) {
     cli::cli_abort("All numeric values of the dataframe must be positive.")
   }
@@ -377,6 +383,9 @@ as_probabilities.numeric <- function(
   ...,
   check_arguments = TRUE
 ) {
+  if (anyNA(x)) {
+    cli::cli_abort("NAs are not allowed in species probabilities")
+  }
   if (any(x < 0)) {
     cli::cli_abort("Species probabilities must be positive.")
   }
@@ -558,6 +567,9 @@ abundances <- function(
     if (!is.numeric(x)) {
       cli::cli_abort("{.code x} must be numeric")
     }
+    if (anyNA(x)) {
+      cli::cli_abort("NAs are not allowed in species abundances.")
+    }
     if (any(x < 0)) {
       cli::cli_abort("Species abundances must be positive.")
     }
@@ -599,6 +611,9 @@ as_abundances.numeric <- function(
 ) {
   if (check_arguments) {
     check_divent_args()
+    if (anyNA(x)) {
+      cli::cli_abort("NAs are not allowed in species abundances.")
+    }
     if (any(x < 0)) {
       cli::cli_abort("Species abundances must be positive.")
     }

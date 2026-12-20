@@ -62,6 +62,9 @@ metacommunity.matrix <- function(
         "The length of 'weights' must be the number of communities"
       )
     }
+    if (anyNA(x)) {
+      cli::cli_abort("NAs are not allowed in probabilities or abundances.")
+    }
     if (any(x < 0)) {
       cli::cli_abort("Species probabilities or abundances must be positive.")
     }
@@ -120,6 +123,9 @@ metacommunity.species_distribution <- function(
 ) {
   if (check_arguments) {
     check_divent_args()
+    if (anyNA(x)) {
+      cli::cli_abort("NAs are not allowed in probabilities or abundances.")
+    }
     if (any(x < 0)) {
       cli::cli_abort("Species abundances must be positive.")
     }
